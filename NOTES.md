@@ -1,0 +1,5 @@
+# Engineering Notes
+- **What broke:** `normalize_city` missed mixed-case aliases (`c` vs `c.lower()`), `min_years` picked the max/last number (`nums[-1]`) instead of `min()`, and `dedupe` used case-sensitive tuples without normalizing city aliases.
+- **What changed:** Fixed all three functions in `jobfeed/feed.py`, implemented `search()` (case-insensitive city/role filtering, fresher toggle, newest-first `posted_on` sort), and built `GET /jobs` with FastAPI (`main.py`) plus unit tests (`tests/test_search.py`).
+- **What was thrown away:** Discarded duplicate listings (including URL tracking variants), roles requiring >1 year of experience by default, and any database/caching setup to keep the API stateless and within the 60-90 minute scope.
+- **Honest limits:** Runs an O(N) in-memory scan per request without pagination; for larger datasets, I would add SQLite/Postgres indexing and limit/offset pagination.
